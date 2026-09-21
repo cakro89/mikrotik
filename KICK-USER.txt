@@ -1,0 +1,39 @@
+:local date [/system clock get date]
+
+# Ambil tanggal hari ini (ROS 7: yyyy-mm-dd)
+:local y [:pick $date 0 4]
+:local m [:pick $date 5 7]
+:local d [:pick $date 8 10]
+:local today ($y . $m . $d)
+
+:log info "--- Cek Jatuh Tempo Dimulai ---"
+
+/ppp secret {
+    :foreach i in=[find where disabled=no] do={
+        :local user [get $i name]
+        :local comm [get $i comment]
+        
+        # Cek jika ada isinya
+        :if ([:len $comm] >= 10) do={
+            
+            # Ambil Tahun, Bulan, Hari secara paksa dari 10 karakter pertama
+            # Ini akan mengabaikan apapun setelah karakter ke-10 (spasi, =, atau teks)
+            :local cy [:pick $comm 0 4]
+            :local cm [:pick $comm 5 7]
+            :local cd [:pick $comm 8 10]
+            
+            # Gabungkan jadi angka murni (Contoh: 20260422)
+            :local expired ($cy . $cm . $cd)
+            
+            # Log untuk debugging (bisa dihapus kalau sudah lancar)
+            #:log info ("User: " . $user . " Exp: " . $expired . " vs Today: " . $today)
+
+            # Cek apakah expired adalah angka dan lebih kecil dari hari ini
+            :if ($expired < $today) do={
+                :log warning "AKSES DIMATIKAN: $user (Expired: $cy-$cm-$cd)"
+                disable $i
+                /ppp active remove [find where name=$user]
+            }
+        }
+    }
+}
