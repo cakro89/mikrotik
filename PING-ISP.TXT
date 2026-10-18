@@ -14,3 +14,20 @@
 /ip route enable [find comment="MAIN2"]
 /ip route enable [find comment="ISP2"]
 :log warning "LAPOR NDAN ISP-2 UP"
+
+==============================================
+/ip route disable [find comment="MAIN3"]
+/ip route disable [find comment="ISP3"]
+:log warning "LAPOR NDAN ISP-3 DOWN"
+
+/ip route enable [find comment="MAIN3"]
+/ip route enable [find comment="ISP3"]
+:log warning "LAPOR NDAN ISP-3 UP"
+==============================================
+/ip route disable [find comment="MAIN4"]
+/ip route disable [find comment="ISP4"]
+:log warning "LAPOR NDAN ISP-4 DOWN"
+
+/ip route enable [find comment="MAIN4"]
+/ip route enable [find comment="ISP4"]
+:log warning "LAPOR NDAN ISP-4 UP"
