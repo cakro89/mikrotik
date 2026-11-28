@@ -1,0 +1,11 @@
+/ip firewall mangle
+add chain=prerouting action=accept protocol=tcp src-address-list=IP-HS dst-port=53 comment="BYPAS-HOSTPOT"
+add chain=prerouting action=accept protocol=udp src-address-list=IP-HS dst-port=53 comment="BYPAS-HOSTPOT"
+add chain=prerouting action=accept dst-address-type=local src-address-list=IP-HS hotspot="" comment="BYPAS-HOSTPOT"
+
+/ip firewall address-list
+# Contoh 1 subnet / blok IP hotspot
+add list=IP-HS address=192.168.20.0/24 comment="Subnet Hotspot"
+
+
+  
