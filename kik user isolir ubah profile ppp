@@ -1,0 +1,13 @@
+:foreach a in=[/ppp active find] do={
+    :local u [/ppp active get $a name];
+    :local s [/ppp secret find name=$u];
+    :if ([:len $s] > 0) do={
+        :local profSecret [/ppp secret get $s profile];
+        :local profComment [/ppp secret get $s comment];
+        :if ($profComment != $profSecret) do={
+            /ppp secret set $s comment=$profSecret;
+            /ppp active remove $a;
+            :log warning ("AUTO-KICK: " . $u . " pindah profile ke " . $profSecret);
+        }
+    }
+}
